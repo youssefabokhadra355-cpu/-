@@ -1,0 +1,129 @@
+Five benefits of stack:
+ إدارة استدعاء الدوال (Function Call Management) ميزة "التراجع" (Undo/Redo Mechanism
+ تقييم التعبيرات الرياضية (Expression Evaluation)
+ التنقل في المتصفح (Browser History)
+الخوارزميات وتتبع المسار (Backtracking)
+
+__________________________________
+class Stack {
+    // تعريف العقدة (Node)
+    private class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    private Node top; // رأس المكدس
+
+    // إضافة عنصر (Push)
+    public void push(int value) {
+        Node newNode = new Node(value);
+        newNode.next = top;
+        top = newNode;
+        System.out.println("Pushed: " + value);
+    }
+
+    // حذف واسترجاع العنصر العلوي (Pop)
+    public int pop() {
+        if (isEmpty()) {
+            System.out.println("Stack is empty!");
+            return -1;
+        }
+        int value = top.data;
+        top = top.next;
+        return value;
+    }
+
+    // رؤية العنصر العلوي بدون حذفه (Peek)
+    public int peek() {
+        if (isEmpty()) return -1;
+        return top.data;
+    }
+
+    // التحقق إذا كان فارغاً
+    public boolean isEmpty() {
+        return top == null;
+    }
+}
+
+// تجربة الكود
+public class Main {
+    public static void main(String[] args) {
+        Stack myStack = new Stack();
+        
+        myStack.push(10);
+        myStack.push(20);
+        myStack.push(30);
+
+        System.out.println("Top element is: " + myStack.peek());
+        System.out.println("Popped: " + myStack.pop());
+        System.out.println("New Top: " + myStack.peek());
+    }
+}
+___________________________________
+class Queue {
+    private int[] arr;      // المصفوفة التي تخزن العناصر
+    private int front;      // مؤشر بداية الطابور (للحذف)
+    private int rear;       // مؤشر نهاية الطابور (للإضافة)
+    private int capacity;   // أقصى حجم للطابور
+    private int count;      // عدد العناصر الحالية
+
+    // Constructor لإنشاء الطابور بحجم معين
+    public Queue(int size) {
+        arr = new int[size];
+        capacity = size;
+        front = 0;
+        rear = -1;
+        count = 0;
+    }
+
+    // إضافة عنصر (Enqueue)
+    public void enqueue(int item) {
+        if (isFull()) {
+            System.out.println("الطابور ممتلئ!");
+            return;
+        }
+        rear = (rear + 1) % capacity; // استخدام الدوران لزيادة الكفاءة
+        arr[rear] = item;
+        count++;
+    }
+
+    // حذف عنصر (Dequeue)
+    public int dequeue() {
+        if (isEmpty()) {
+            System.out.println("الطابور فارغ!");
+            return -1;
+        }
+        int item = arr[front];
+        front = (front + 1) % capacity;
+        count--;
+        return item;
+    }
+
+    // رؤية أول عنصر (Peek)
+    public int peek() {
+        if (isEmpty()) return -1;
+        return arr[front];
+    }
+
+    public int size() { return count; }
+    public boolean isEmpty() { return count == 0; }
+    public boolean isFull() { return count == capacity; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Queue q = new Queue(5);
+
+        q.enqueue(10);
+        q.enqueue(20);
+        q.enqueue(30);
+
+        System.out.println("العنصر الأمامي هو: " + q.peek()); // سيعرض 10
+        System.out.println("تم حذف: " + q.dequeue());      // سيحذف 10
+        System.out.println("الحجم الحالي: " + q.size());    // سيعرض 2
+    }
+}
